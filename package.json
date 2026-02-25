@@ -1,0 +1,48 @@
+{
+  "name": "@sharpapi/sharpapi-node-invoice-parsing",
+  "version": "1.0.1",
+  "description": "SharpAPI.com Node.js SDK for parsing invoices from uploaded files",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^axios$": "<rootDir>/node_modules/@sharpapi/sharpapi-node-core/node_modules/axios/dist/node/axios.cjs"
+    }
+  },
+  "keywords": [
+    "sharpapi",
+    "ai-powered",
+    "ai capabilities",
+    "api",
+    "ai api",
+    "api integration",
+    "artificial intelligence",
+    "natural language processing",
+    "restful api",
+    "nodejs",
+    "software development",
+    "invoice",
+    "invoice parsing",
+    "accounting",
+    "finance",
+    "ocr",
+    "document processing"
+  ],
+  "author": "Dawid Makowski <contact@sharpapi.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@sharpapi/sharpapi-node-core": "file:../sharpapi-node-core"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sharpapi/sharpapi-node-invoice-parsing.git"
+  }
+}

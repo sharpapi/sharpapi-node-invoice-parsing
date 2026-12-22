@@ -29,7 +29,7 @@
   "author": "Dawid Makowski <contact@sharpapi.com>",
   "license": "MIT",
   "dependencies": {
-    "@sharpapi/sharpapi-node-core": "^1.3.4"
+    "@sharpapi/sharpapi-node-core": "^1.4.1"
   },
   "devDependencies": {
     "jest": "^29.7.0",

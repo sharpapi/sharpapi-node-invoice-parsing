@@ -18,10 +18,10 @@ class SharpApiInvoiceParsingService extends SharpApiCoreService {
    * Parses an invoice file and extracts structured data including
    * invoice number, dates, line items, totals, and party details.
    *
-   * Supported formats: DOC, DOCX, PDF, JPG, JPEG, PNG, TIFF, TIF
+   * Supported formats: PDF, TIFF, JPG, PNG; max 100 MB.
    *
    * @param {string} filePath - The path to the invoice file
-   * @param {string|null} [language=null] - The language of the invoice (default: English)
+   * @param {string|null} [language=null] - Ignored by the API; kept so existing calls keep working.
    * @returns {Promise<string>} - The status URL for polling results
    */
   async parseInvoice(filePath, language = null) {

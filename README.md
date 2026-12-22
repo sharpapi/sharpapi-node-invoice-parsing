@@ -5,9 +5,9 @@
 ## Parse invoices and extract structured data from uploaded files -- powered by SharpAPI AI.
 
 [![npm version](https://img.shields.io/npm/v/@sharpapi/sharpapi-node-invoice-parsing.svg)](https://www.npmjs.com/package/@sharpapi/sharpapi-node-invoice-parsing)
-[![License](https://img.shields.io/npm/l/@sharpapi/sharpapi-node-invoice-parsing.svg)](https://github.com/sharpapi/sharpapi-node-invoice-parsing/blob/master/LICENSE.md)
+[![License](https://img.shields.io/npm/l/@sharpapi/sharpapi-node-invoice-parsing.svg)](LICENSE)
 
-**SharpAPI Invoice Parser** extracts structured data from invoice files (PDF, DOC, DOCX, images). Returns invoice number, dates, line items, totals, tax details, and buyer/seller information in a clean JSON format.
+**SharpAPI Invoice Parser** extracts structured data from invoice files (PDF, TIFF, JPG, PNG). Returns invoice number, dates, line items, totals, tax details, and buyer/seller information in a clean JSON format.
 
 ---
 
@@ -20,7 +20,8 @@
 5. [Response Format](#response-format)
 6. [Examples](#examples)
 7. [Use Cases](#use-cases)
-10. [License](#license)
+8. [Error Handling](#error-handling)
+9. [License](#license)
 
 ---
 
@@ -82,8 +83,9 @@ Parses an uploaded invoice file and extracts structured data.
 
 **Parameters:**
 - `filePath` (string, required): Path to the invoice file
+- `language` (string, optional): Ignored by the API; kept so existing calls keep working
 
-**Supported file formats:** DOC, DOCX, PDF, JPG, JPEG, PNG, TIFF, TIF
+**Supported file formats:** PDF, TIFF, JPG, PNG (max 100 MB)
 
 **Returns:** Promise<string> - Status URL for polling results
 
@@ -344,9 +346,15 @@ The API returns a structured JSON response with extracted invoice data:
 
 ---
 
+## Error Handling
+
+API errors throw `SharpApiError` (from `@sharpapi/sharpapi-node-core`) with `statusCode` and `message`; a 402 (quota too low) also has `estimatedWords` and `remainingWords`. `fetchResults()` resolves for failed jobs too, so check `job.getStatus()`; it throws a 408 when polling times out.
+
+---
+
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 

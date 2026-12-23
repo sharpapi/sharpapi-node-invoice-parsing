@@ -9,6 +9,8 @@
 
 **SharpAPI Invoice Parser** extracts structured data from invoice files (PDF, TIFF, JPG, PNG). Returns invoice number, dates, line items, totals, tax details, and buyer/seller information in a clean JSON format.
 
+Learn more about the [Invoice Parsing API](https://sharpapi.com/en/catalog/ai/accounting-finance/invoice-parser) on SharpAPI.com.
+
 ---
 
 ## Table of Contents
@@ -21,7 +23,8 @@
 6. [Examples](#examples)
 7. [Use Cases](#use-cases)
 8. [Error Handling](#error-handling)
-9. [License](#license)
+9. [Related Packages](#related-packages)
+10. [License](#license)
 
 ---
 
@@ -349,6 +352,20 @@ The API returns a structured JSON response with extracted invoice data:
 ## Error Handling
 
 API errors throw `SharpApiError` (from `@sharpapi/sharpapi-node-core`) with `statusCode` and `message`; a 402 (quota too low) also has `estimatedWords` and `remainingWords`. `fetchResults()` resolves for failed jobs too, so check `job.getStatus()`; it throws a 408 when polling times out.
+
+---
+
+## Related Packages
+
+- [@sharpapi/sharpapi-node-bank-statement-parsing](https://www.npmjs.com/package/@sharpapi/sharpapi-node-bank-statement-parsing)
+- [@sharpapi/sharpapi-node-parse-resume](https://www.npmjs.com/package/@sharpapi/sharpapi-node-parse-resume)
+- [@sharpapi/sharpapi-node-translate-document](https://www.npmjs.com/package/@sharpapi/sharpapi-node-translate-document)
+
+Related APIs on SharpAPI.com:
+
+- [Bank Statement Parser API](https://sharpapi.com/en/catalog/ai/accounting-finance/bank-statement-parser)
+- [Resume/CV Parsing API](https://sharpapi.com/en/catalog/ai/hr-tech/resume-cv-parsing)
+- [Document Translation API](https://sharpapi.com/en/catalog/ai/content-marketing-automation/document-translator)
 
 ---
 
